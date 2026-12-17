@@ -1,15 +1,12 @@
-<div align="center">
-
 # @galaxy-stack/orbit-file-storage
 
+[![npm version](https://img.shields.io/npm/v/@galaxy-stack/orbit-file-storage.svg)](https://www.npmjs.com/package/@galaxy-stack/orbit-file-storage)
+[![docs](https://img.shields.io/badge/docs-galaxy--orbit--framework.vercel.app-blue)](https://galaxy-orbit-framework.vercel.app)
+
+Part of the [Orbit framework](https://github.com/galaxy-orbit/packages) — a NestJS-style backend framework for [Bun](https://bun.sh).
 **File storage for Orbit** — local and memory drivers with a pluggable `StorageDriver` interface (S3-ready).
 
-[![npm version](https://img.shields.io/npm/v/@galaxy-stack/orbit-file-storage.svg)](https://www.npmjs.com/package/@galaxy-stack/orbit-file-storage)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-
-</div>
-
-Part of the [Orbit framework](https://github.com/galaxy-orbit/orbit) — a NestJS-style backend framework for [Bun](https://bun.sh).
+Part of the [Orbit framework](https://github.com/galaxy-orbit/packages) — a NestJS-style backend framework for [Bun](https://bun.sh).
 
 ## Installation
 

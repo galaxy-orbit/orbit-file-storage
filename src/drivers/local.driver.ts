@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile, unlink, stat, readdir, copyFile } from 'node:fs/promises';
 import { dirname, join, normalize, sep } from 'node:path';
 import { type StorageDriver } from '../storage';
-import { validateKey } from '../storage';
+import { validateKey, StorageKeyError } from '../storage';
 
 export class LocalStorageDriver implements StorageDriver {
   constructor(private root: string) {}
@@ -22,34 +22,42 @@ export class LocalStorageDriver implements StorageDriver {
   }
 
   async get(key: string): Promise<Uint8Array | null> {
+    const path = this.resolve(key);
     try {
-      return new Uint8Array(await readFile(this.resolve(key)));
-    } catch {
+      return new Uint8Array(await readFile(path));
+    } catch (error) {
+      if (error instanceof StorageKeyError) throw error;
       return null;
     }
   }
 
   async getText(key: string): Promise<string | null> {
+    const path = this.resolve(key);
     try {
-      return await readFile(this.resolve(key), 'utf-8');
-    } catch {
+      return await readFile(path, 'utf-8');
+    } catch (error) {
+      if (error instanceof StorageKeyError) throw error;
       return null;
     }
   }
 
   async delete(key: string): Promise<void> {
+    const path = this.resolve(key);
     try {
-      await unlink(this.resolve(key));
-    } catch {
+      await unlink(path);
+    } catch (error) {
+      if (error instanceof StorageKeyError) throw error;
       // already gone
     }
   }
 
   async exists(key: string): Promise<boolean> {
+    const path = this.resolve(key);
     try {
-      await stat(this.resolve(key));
+      await stat(path);
       return true;
-    } catch {
+    } catch (error) {
+      if (error instanceof StorageKeyError) throw error;
       return false;
     }
   }
@@ -84,10 +92,12 @@ export class LocalStorageDriver implements StorageDriver {
   }
 
   async size(key: string): Promise<number | null> {
+    const path = this.resolve(key);
     try {
-      const s = await stat(this.resolve(key));
+      const s = await stat(path);
       return s.size;
-    } catch {
+    } catch (error) {
+      if (error instanceof StorageKeyError) throw error;
       return null;
     }
   }
