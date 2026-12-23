@@ -1,6 +1,6 @@
 {
   "name": "@galaxy-stack/orbit-file-storage",
-  "version": "0.6.2",
+  "version": "0.6.3",
   "description": "File storage for Orbit \u2014 local and memory drivers with a pluggable StorageDriver interface (S3-ready)",
   "type": "module",
   "main": "./dist/index.js",
@@ -20,7 +20,7 @@
     "changeset": "changeset"
   },
   "dependencies": {
-    "@galaxy-stack/orbit-core": "^0.3.0"
+    "@galaxy-stack/orbit-core": "^0.4.0"
   },
   "devDependencies": {
     "@types/bun": "latest",
@@ -32,7 +32,17 @@
   "peerDependencies": {
     "reflect-metadata": "^0.2.0"
   },
+  "keywords": [
+    "orbit",
+    "bun",
+    "file-storage",
+    "storage",
+    "uploads",
+    "s3",
+    "driver"
+  ],
   "author": "Orbit Team",
+  "sideEffects": false,
   "license": "MIT",
   "publishConfig": {
     "access": "public"
